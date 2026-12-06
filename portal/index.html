@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143c32">
+  <meta name="description" content="Divyesh Khandhedia's power system engineering portal. Explore grid studies, engineering calculators, simulations and technical references.">
+  <title>Power System Portal | Divyesh Khandhedia</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./portal.css">
+  <script type="module" src="./portal.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a href="#overview" class="brand" aria-label="Power Portal overview">
+      <span class="brand-mark" data-icon="brand"></span><span>Power Portal</span>
+    </a>
+    <nav aria-label="Portal navigation">
+      <div class="nav-group">
+        <h2 class="micro">Workspace</h2>
+        <a class="nav-link" href="#overview" data-page="overview" aria-current="page"><span data-icon="overview"></span>Overview</a>
+        <a class="nav-link" href="#library" data-page="library"><span data-icon="library"></span>Tool library</a>
+        <a class="nav-link" href="#saved" data-page="saved"><span data-icon="bookmark"></span>Saved items<span id="saved-count" class="nav-count">0</span></a>
+      </div>
+      <div class="nav-group">
+        <h2 class="micro">Explore</h2>
+        <a class="nav-link" href="#resources" data-page="resources"><span data-icon="book"></span>Resource directory</a>
+        <a class="nav-link" href="https://github.com/divyesh-khandhedia/divyesh-khandhedia.github.io"><span data-icon="github"></span>GitHub repository<span class="nav-end" data-icon="arrow-up-right"></span></a>
+      </div>
+    </nav>
+    <a class="profile" href="../" aria-label="Divyesh Khandhedia's portfolio">
+      <span class="avatar">DK</span><span><strong>Divyesh Khandhedia</strong><small>Power System Engineer</small></span>
+      <span class="profile-arrow" data-icon="arrow-up-right"></span>
+    </a>
+  </aside>
+  <button class="scrim" type="button" aria-label="Close navigation" hidden></button>
+  <div class="page">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+      <div class="breadcrumbs"><span data-icon="panel"></span><span>Workspace</span><span data-icon="chevron-right"></span><strong id="crumb">Overview</strong></div>
+      <form class="searchbox" role="search">
+        <span data-icon="search"></span>
+        <input id="global-search" type="search" aria-label="Search tools and resources" placeholder="Search tools and resources" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+    </header>
+    <main id="main-content" tabindex="-1">
+      <div class="page-heading">
+        <h1 id="page-title">Workspace overview</h1>
+        <p id="page-description">Your power system studies, calculators, and engineering references.</p>
+      </div>
+      <div id="overview-content">
+        <section class="feature" aria-labelledby="study-title">
+          <div class="feature-copy">
+            <div class="feature-label"><span data-icon="activity"></span> Featured study</div>
+            <h2 id="study-title">Voltage stability <br>explorer</h2>
+            <p>Trace the two-bus PV curve and find the load margin at a fixed power factor.</p>
+            <a class="feature-cta" href="../tools/calculators/#voltage">Open study <span data-icon="arrow-right"></span></a>
+          </div>
+          <figure class="feature-chart"><figcaption><span class="legend-line"></span>PV characteristic</figcaption><div id="pv-chart"></div></figure>
+        </section>
+        <section class="section workspaces" aria-labelledby="spaces-title">
+          <h2 id="spaces-title">Study workspaces</h2>
+          <div class="workspace-grid">
+            <a class="workspace-card" href="../tools/load-flow/">
+              <div class="illustration lab" data-art="lab" aria-hidden="true"></div>
+              <div class="workspace-info"><div><h3>Load-flow lab</h3><span data-icon="arrow-up-right"></span></div><p>Model buses and solve AC power flow.</p></div>
+            </a>
+            <a class="workspace-card" href="../tools/calculators/">
+              <div class="illustration calculators" data-art="calculators" aria-hidden="true"></div>
+              <div class="workspace-info"><div><h3>Engineering calculators</h3><span data-icon="arrow-up-right"></span></div><p>Calculate faults, impedances, and ratings.</p></div>
+            </a>
+            <a class="workspace-card" href="../tools/workbench/">
+              <div class="illustration workbench" data-art="workbench" aria-hidden="true"></div>
+              <div class="workspace-info"><div><h3>Study workbench</h3><span data-icon="arrow-up-right"></span></div><p>Inspect signals and build study scripts.</p></div>
+            </a>
+          </div>
+        </section>
+      </div>
+      <section id="catalog-section" class="section" aria-labelledby="list-heading">
+        <div class="section-title">
+          <h2 id="list-heading">Quick access</h2>
+          <a id="view-library" class="text-link" href="#library">View tool library <span data-icon="arrow-right"></span></a>
+        </div>
+        <div id="list-controls" class="list-controls" hidden>
+          <span id="results-count" role="status"></span>
+          <label class="category-control"><span data-icon="filter"></span><select id="category" aria-label="Filter by category"><option value="all">All categories</option></select></label>
+        </div>
+        <div id="catalog-list" class="catalog-list" aria-busy="true"><div class="placeholder">Loading tools…</div></div>
+        <noscript><p>Browse the <a href="../tools/">full engineering tool directory</a> to open calculators and studies.</p></noscript>
+      </section>
+    </main>
+    <div id="feedback" class="toast" role="status"></div>
+  </div>
+</body>
+</html>
