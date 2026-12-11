@@ -4,7 +4,7 @@ const toolGroups = [
   ["Energy systems", "battery", ["storage", "dispatch", "commitment"]],
   ["Protection", "shield", ["symmetrical", "fault", "idmt", "ground"]],
   ["Equipment", "plug", ["transformer", "cable", "tx-loss", "three-phase", "volt-drop", "pull"]],
-  ["Measurements", "waves", ["comtrade", "scada"]],
+  ["Measurements", "waves", ["plot-viewer", "comtrade", "scada"]],
   ["Automation", "terminal", ["powerfactory", "pscad"]],
 ];
 
@@ -73,6 +73,7 @@ export async function loadCatalog() {
     let source = "Built-in calculator";
     if (url.pathname.includes("/workbench/")) source = "Study workbench";
     if (key === "load-flow") source = "Simulation lab";
+    if (key === "plot-viewer") source = "Waveform viewer";
     entries.set(url.href, {
       id: url.href, url: url.href, title, description: textOf(link.querySelector("span")),
       category, icon, kind: "tool", source, keywords: "",

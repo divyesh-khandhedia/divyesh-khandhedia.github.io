@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Plot power-system waveforms from COMTRADE, simulation results, and CSV or text exports. Files are processed locally in your browser.">
+  <meta name="theme-color" content="#f3f6fb">
+  <title>Plot Viewer | Power System Tools</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="https://divyesh-khandhedia.github.io/tools/">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        Power System Tools
+      </a>
+      <a class="back-link" href="https://divyesh-khandhedia.github.io/tools/">← All tools</a>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <h1>Plot Viewer</h1>
+      <p>Inspect power-system recordings and simulation waveforms.</p>
+    </header>
+
+    <section id="drop-zone" class="drop-zone" aria-labelledby="import-heading">
+      <div class="import-copy">
+        <span class="upload-symbol" aria-hidden="true">↑</span>
+        <div>
+          <h2 id="import-heading">Drop a recording here</h2>
+          <p id="import-hint">Select related files together, such as a COMTRADE CFG and DAT pair.</p>
+        </div>
+      </div>
+      <div class="import-actions">
+        <button id="demo" class="button" type="button">Load example</button>
+        <button id="browse" class="button primary" type="button" aria-describedby="import-hint">Choose files</button>
+        <input id="files" type="file" multiple hidden>
+      </div>
+    </section>
+    <p id="status" class="status" role="status" hidden></p>
+    <noscript><p class="status error">Enable JavaScript to open and plot files.</p></noscript>
+
+    <section class="workspace" aria-label="Recording workspace">
+      <aside class="channel-panel card" aria-labelledby="channel-heading">
+        <div class="channel-header">
+          <div class="section-title">
+            <h2 id="channel-heading">Channels</h2>
+            <span id="selected-count" class="count"></span>
+          </div>
+          <label class="sr-only" for="channel-search">Filter channels</label>
+          <input id="channel-search" type="search" placeholder="Filter channels" autocomplete="off" disabled>
+          <div class="channel-actions" aria-label="Channel selection">
+            <button id="select-all" class="text-button" type="button" disabled>Show all</button>
+            <button id="select-none" class="text-button" type="button" disabled>Hide all</button>
+          </div>
+        </div>
+        <ul id="channel-list" class="channel-list"></ul>
+        <p id="channel-empty" class="channel-empty" hidden>No matching channels.</p>
+      </aside>
+
+      <section class="plot-card card" aria-labelledby="recording-title">
+        <header class="plot-header">
+          <div class="recording-info">
+            <h2 id="recording-title">Waveforms</h2>
+            <p id="recording-meta">Open a recording to see its channels.</p>
+          </div>
+          <div class="plot-actions">
+            <div class="segmented" role="group" aria-label="Plot layout">
+              <button id="overlay" type="button" aria-pressed="true" disabled>Overlay</button>
+              <button id="stacked" type="button" aria-pressed="false" disabled>Stacked</button>
+            </div>
+            <button id="reset" class="button compact" type="button" title="Reset horizontal zoom" disabled>Reset zoom</button>
+          </div>
+        </header>
+        <div class="plot-viewport">
+          <div id="chart-frame" class="chart-frame">
+            <canvas id="chart" tabindex="0" aria-label="Waveform plot" aria-describedby="chart-help" role="img"></canvas>
+            <p id="chart-empty" class="chart-empty" hidden>Show a channel to plot its samples.</p>
+          </div>
+        </div>
+        <footer class="plot-footer">
+          <div class="plot-reading">
+            <p id="chart-help">Drag across the plot to zoom. Double-click to reset. With the plot focused, use +, −, and the arrow keys.</p>
+            <p id="readout" class="readout" hidden></p>
+          </div>
+          <div class="export-actions">
+            <button id="export-png" class="button compact" type="button" disabled>Export PNG</button>
+            <button id="export-csv" class="button compact" type="button" disabled>Export CSV</button>
+          </div>
+        </footer>
+      </section>
+    </section>
+
+    <details class="formats card">
+      <summary>Supported formats</summary>
+      <dl class="format-list">
+        <div><dt>COMTRADE</dt><dd>Paired CFG and DAT or a single CFF. ASCII, BINARY, BINARY32, and FLOAT32.</dd></div>
+        <div><dt>PSCAD</dt><dd>Legacy text OUT files with optional INF channel metadata. Select all numbered OUT files from the same run together.</dd></div>
+        <div><dt>Simulator outputs</dt><dd>PSS®E single-precision OUT and OUTX channel files. Delimited exports from PSLF, ETAP, PowerFactory, and other simulators.</dd></div>
+        <div><dt>Tables</dt><dd>CSV, TSV, and delimited or whitespace text. Use a time column or place the horizontal axis in the first column.</dd></div>
+      </dl>
+      <p class="format-note">For simulator files that don’t open, export the plotted channels and their timestamps as CSV or text.</p>
+    </details>
+    <footer class="page-footer">Files are processed on your device in this browser.</footer>
+  </main>
+</body>
+</html>
